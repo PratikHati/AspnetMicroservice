@@ -12,3 +12,12 @@ MicroServices -->
     N-Layer implementation with Repository Pattern
     Swagger Open API implementation
     Dockerfile and docker-compose implementation
+
+2.Basket microservice 
+    ASP.NET Core Web API application
+    REST API principles, CRUD operations
+    Redis database connection on docker containerization
+    Consume Discount Grpc Service for inter-service sync communication to calculate product final price
+    Publish BasketCheckout Queue with using MassTransit and RabbitMQ
+    Swagger Open API implementation
+    Dockerfile and docker-compose implementation
