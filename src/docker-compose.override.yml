@@ -30,13 +30,13 @@ services:
   pgadmin:
     container_name: pgadmin
     environment:
-      - PGADMIN_DEFAULT_EMAIL=admin@aspnetrun.com'
+      - PGADMIN_DEFAULT_EMAIL=pratikhati.dev@gmail.com
       - PGADMIN_DEFAULT_PASSWORD=admin12345678
     restart: always
     ports:
       - "5050:80"
     volumes:
-      - pgadmin_data::/root/.pgadmin
+      - pgadmin_data:/root/.pgadmin
 
   portainer:
     container_name: portainer   
