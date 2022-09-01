@@ -26,17 +26,19 @@ namespace Discount.API.Extensions
                     logger.LogInformation("Migrating Postgree db");
 
                     using var connection = new NpgsqlConnection(config.GetValue<string>("DatabaseSettings:ConnectionString"));
+                    connection.Open();
 
                     using var command = new NpgsqlCommand
                     {
                         Connection = connection    //connect to connectionstring
                     };
+                    
 
-                    command.CommandText = "DROP TABLE IF EXISTS Coupon";    //drop already existing table
+                    command.CommandText = "DROP TABLE IF EXISTS coupon";    //drop already existing table
                     command.ExecuteNonQuery();
 
                     //Recreate table
-                    command.CommandText = @"CREATE TABLE Coupon(Id SERIAL PRIMARY_KEY, ProductName VARCHAR(24) NOT NULL, Description TEXT, Amount INT)";
+                    command.CommandText = @"CREATE TABLE Coupon(Id SERIAL PRIMARY KEY, ProductName VARCHAR(24) NOT NULL, Description TEXT, Amount INT)";
                     command.ExecuteNonQuery();
 
 
@@ -62,8 +64,9 @@ namespace Discount.API.Extensions
                     }
                 }
 
-                return host;
+                
             }
+            return host;
         }
     }
 }
