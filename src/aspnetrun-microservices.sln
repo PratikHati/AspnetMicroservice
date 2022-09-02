@@ -17,7 +17,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Basket.API", "Services\Bask
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Discount", "Discount", "{59B1F2B5-B717-4118-9E0E-9DF266898225}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Discount.API", "Services\Discount\Discount.API\Discount.API.csproj", "{86BC7F65-6523-4BE5-BA40-397431B80DB4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Discount.API", "Services\Discount\Discount.API\Discount.API.csproj", "{86BC7F65-6523-4BE5-BA40-397431B80DB4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Discount.Grpc", "Services\Discount\Discount.Grpc\Discount.Grpc.csproj", "{83A3FF25-FB0C-40CC-A42E-DB9E80F97890}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -41,6 +43,10 @@ Global
 		{86BC7F65-6523-4BE5-BA40-397431B80DB4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{86BC7F65-6523-4BE5-BA40-397431B80DB4}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{86BC7F65-6523-4BE5-BA40-397431B80DB4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{83A3FF25-FB0C-40CC-A42E-DB9E80F97890}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{83A3FF25-FB0C-40CC-A42E-DB9E80F97890}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{83A3FF25-FB0C-40CC-A42E-DB9E80F97890}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{83A3FF25-FB0C-40CC-A42E-DB9E80F97890}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -52,6 +58,7 @@ Global
 		{532970DF-0DD6-4559-A895-F53D5E072BA4} = {3DFEB0D4-4039-49A1-AE90-EB7188BED561}
 		{59B1F2B5-B717-4118-9E0E-9DF266898225} = {AF2FE6C1-9245-4BD0-A984-776C5F3B1C19}
 		{86BC7F65-6523-4BE5-BA40-397431B80DB4} = {59B1F2B5-B717-4118-9E0E-9DF266898225}
+		{83A3FF25-FB0C-40CC-A42E-DB9E80F97890} = {59B1F2B5-B717-4118-9E0E-9DF266898225}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {ED77E2EE-B4BF-4EFA-8A0E-29A50F15C90D}

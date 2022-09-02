@@ -16,7 +16,7 @@ namespace Discount.API.Extensions
         {
             int retryForAvailability = retry.Value;
             using (var scope = host.Services.CreateScope())
-            {
+            {   
                 var services = scope.ServiceProvider;
                 var config = services.GetRequiredService<IConfiguration>();
                 var logger = services.GetRequiredService<ILogger<TContext>>();
@@ -34,7 +34,7 @@ namespace Discount.API.Extensions
                     };
                     
 
-                    command.CommandText = "DROP TABLE IF EXISTS coupon";    //drop already existing table
+                    command.CommandText = "DROP TABLE IF EXISTS Coupon";    //drop already existing table
                     command.ExecuteNonQuery();
 
                     //Recreate table
@@ -65,7 +65,7 @@ namespace Discount.API.Extensions
                 }
 
                 
-            }
+            };
             return host;
         }
     }

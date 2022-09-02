@@ -17,6 +17,8 @@ namespace Discount.API
             var host = CreateHostBuilder(args).Build();
             host.MigrateDatabase<Program>();      //this will again return the host after discount db data migration 
             host.Run();
+
+            //CreateHostBuilder(args).Build().Run();
         }
 
         public static IHostBuilder CreateHostBuilder(string[] args) =>
