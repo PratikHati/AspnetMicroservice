@@ -23,3 +23,15 @@ MicroServices -->
     Publish BasketCheckout Queue with using MassTransit and RabbitMQ
     Swagger Open API implementation
     Dockerfile and docker-compose implementation
+
+3.Discount microservice
+
+
+    ASP.NET Grpc Server application
+    Build a Highly Performant inter-service gRPC Communication with Basket Microservice
+    Exposing Grpc Services with creating Protobuf messages
+    Using Dapper for micro-orm implementation to simplify data access and ensure high performance
+    PostgreSQL database connection and containerization
+    Dockerfile and docker-compose implementation
+    
+    
