@@ -1,4 +1,5 @@
 ﻿using Basket.API.Entites;
+using Basket.API.GrpcServices;
 using Basket.API.Repository;
 using Microsoft.AspNetCore.Mvc;
 using System;
@@ -14,10 +15,12 @@ namespace Basket.API.Controllers
     public class BasketController : ControllerBase
     {
         private readonly IBasketRepository _ibr;
+        private readonly DiscountGrpcService _dgs;
 
-        public BasketController(IBasketRepository ibr)
+        public BasketController(IBasketRepository ibr, DiscountGrpcService dgs)
         {
             _ibr = ibr ?? throw new ArgumentException(nameof(ibr));
+            _dgs = dgs ?? throw new ArgumentException(nameof(dgs));
         }
 
         [HttpGet("{username}", Name = "GetBasket")]
@@ -32,7 +35,14 @@ namespace Basket.API.Controllers
         [HttpPost]
         [ProducesResponseType(typeof(ShoppingCart), (int)HttpStatusCode.OK)]
         public async Task<ActionResult<ShoppingCart>> UpdateBasket(ShoppingCart cart)
-        {
+        { 
+            foreach(var item in cart.Items)
+            {
+                //item.ProductName
+                var coupon = await _dgs.GetDiscount(item.ProductName);  //get coupon info from Discount.grpc
+                item.Price -= coupon.Amount;    //apply discount
+            }
+
             var obj = await _ibr.UpdateBasket(cart);
 
             if(obj != null)
