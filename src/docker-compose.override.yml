@@ -60,10 +60,11 @@ services:
       - "8000:80"
 
   basket.api:
-    container_name: Basket.api
+    container_name: basket.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Development  
       - "CacheSettings:ConnectionString=basketdb:6379"
+      - "GrpcSettings:DiscountUrl=http://discount.grpc"
     depends_on:
       - basketdb
     ports:
@@ -71,7 +72,7 @@ services:
 
 
   discount.api:
-    container_name: Discount.api
+    container_name: discount.api
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
       - "DatabaseSettings:ConnectionString=Server=discountdb;Port=5432;Database=DiscountDb;User Id=admin;Password=admin12345678;"
@@ -79,3 +80,14 @@ services:
       - discountdb
     ports:
       - "8002:80"
+
+  discount.grpc:
+    container_name: discount.grpc
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - "DatabaseSettings:ConnectionString=Server=discountdb;Port=5432;Database=DiscountDb;User Id=admin;Password=admin12345678;"
+    depends_on:
+      - discountdb
+    ports:
+      - "8003:80"
+
