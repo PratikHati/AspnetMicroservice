@@ -1,6 +1,6 @@
 ﻿using MediatR;
 
-namespace Ordering.Application.Features.Orders.Commands.DeleteOrder
+namespace Ordering.Application.Features.Orders.Command.DeleteOrder
 {
     public class DeleteOrderCommand : IRequest
     {

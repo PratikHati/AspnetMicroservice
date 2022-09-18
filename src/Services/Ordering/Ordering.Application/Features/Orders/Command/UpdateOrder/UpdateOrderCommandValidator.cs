@@ -2,7 +2,7 @@
 
 namespace Ordering.Application.Features.Orders.Command.UpdateOrder
 {
-    class UpdateOrderCommandValidator: AbstractValidator<UpdateOrderCommand>
+    public class UpdateOrderCommandValidator: AbstractValidator<UpdateOrderCommand>
     {
         public UpdateOrderCommandValidator()      //this will run before "Command"
         {

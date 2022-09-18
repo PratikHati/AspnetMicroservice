@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.Extensions.Logging;
 using Ordering.Application.Contracts.Persistence;
+using Ordering.Application.Exceptions;
 using Ordering.Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -12,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace Ordering.Application.Features.Orders.Command.UpdateOrder
 {
-    class UpdateOrderCommandHandler : IRequestHandler<UpdateOrderCommand>
+    public class UpdateOrderCommandHandler : IRequestHandler<UpdateOrderCommand>
     {
         private readonly IOrderRepository _ior;
         private readonly IMapper _mapper;
@@ -32,6 +33,7 @@ namespace Ordering.Application.Features.Orders.Command.UpdateOrder
             if (orderToUpdate == null)
             {
                 _logger.LogError($"No order found to {request.Id}");
+                throw new NotFoundException($"No order found to {request.Id}",request.Id);
             }
 
             _mapper.Map(request, orderToUpdate, typeof(UpdateOrderCommand), typeof(Order)); //Convert request object from UpdateOrderCommand to Object
