@@ -3,7 +3,6 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Ordering.Application.Features.Orders.Command.CheckoutOrder;
 using Ordering.Application.Features.Orders.Command.DeleteOrder;
-using Ordering.Application.Features.Orders.Command.Upda;
 using Ordering.Application.Features.Orders.Command.UpdateOrder;
 using Ordering.Application.Features.Orders.Queries.GetOrderList;
 using System;
