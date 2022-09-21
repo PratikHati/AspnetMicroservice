@@ -25,11 +25,11 @@ namespace Ordering.Infrastructure.Persistence
             {
                 new Order() 
                 {   UserName = "swn", 
-                    FirstName = "Mehmet", 
-                    LastName = "Ozkaya", 
-                    EmailAddress = "ezozkme@gmail.com", 
-                    AddressLine = "Bahcelievler", 
-                    Country = "Turkey", 
+                    FirstName = "Pratik", 
+                    LastName = "Hati", 
+                    EmailAddress = "pratikhati.work@gmail.com", 
+                    AddressLine = "Bhubaneswar", 
+                    Country = "India", 
                     TotalPrice = 350 
                 }
             };
