@@ -46,3 +46,12 @@ MicroServices -->
     Using Entity Framework Core ORM and auto migrate to SqlServer when application Startup
     Swagger Open API implementation
     Dockerfile and docker-compose implementation
+    
+    
+    
+ 
+To Run -
+    
+    
+    1. Clone it and start docker. (.NET 5 required)
+    2. Run "docker-compose -f docker-compose.yml -f docker-compose.override.yml up –d" command
