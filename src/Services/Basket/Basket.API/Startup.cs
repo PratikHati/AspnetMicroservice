@@ -1,6 +1,7 @@
 using Basket.API.GrpcServices;
 using Basket.API.Repository;
 using Discount.Grpc.Protos;
+using MassTransit;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -33,14 +34,28 @@ namespace Basket.API
             {
                 options.Configuration = Configuration.GetValue<string>("CacheSettings:ConnectionString");
             });
+
             services.AddScoped<IBasketRepository, BasketRepository>();
 
+            //GRPC configuration
             services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>
                 (x=>x.Address=new Uri(Configuration["GrpcSettings:DiscountUrl"]));
 
             services.AddScoped<DiscountGrpcService>();
 
+            //Rabbit MQ message bus connection Basket API -> Order API
+            services.AddMassTransit(config =>           
+            {
+                config.UsingRabbitMq((ctx, cfg) =>
+                {
+                    cfg.Host(Configuration["EventBusSettings:Host"]);    //create an host to connect
+                });
+            });
+
+            //services.AddMassTransitHostedService();       //depriciated
+
             services.AddControllers();
+            
             services.AddSwaggerGen(c =>
             {
                 c.SwaggerDoc("v1", new OpenApiInfo { Title = "Basket.API", Version = "v1" });

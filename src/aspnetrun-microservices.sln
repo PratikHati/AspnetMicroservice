@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 16
-VisualStudioVersion = 16.0.31729.503
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32901.215
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{AF2FE6C1-9245-4BD0-A984-776C5F3B1C19}"
 EndProject
@@ -23,13 +23,17 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Discount.Grpc", "Services\D
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Ordering", "Ordering", "{6E557FF5-4B3B-4264-BAE7-E3ACB3EBF3DF}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ordering.API", "Services\Ordering\Ordering.API\Ordering.API.csproj", "{13628CD3-11CA-44CD-B47E-ADFBBF091272}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ordering.API", "Services\Ordering\Ordering.API\Ordering.API.csproj", "{13628CD3-11CA-44CD-B47E-ADFBBF091272}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ordering.Domain", "Services\Ordering\Ordering.Domain\Ordering.Domain.csproj", "{5E294DE0-A796-4D78-B906-909ACAC66C60}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ordering.Domain", "Services\Ordering\Ordering.Domain\Ordering.Domain.csproj", "{5E294DE0-A796-4D78-B906-909ACAC66C60}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ordering.Application", "Services\Ordering\Ordering.Application\Ordering.Application.csproj", "{02ACEF6A-E7B7-43D9-A73A-E798D1063497}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ordering.Application", "Services\Ordering\Ordering.Application\Ordering.Application.csproj", "{02ACEF6A-E7B7-43D9-A73A-E798D1063497}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Ordering.Infrastructure", "Services\Ordering\Ordering.Infrastructure\Ordering.Infrastructure.csproj", "{4C97067D-3204-4E4A-A5D1-AA3E753CA244}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Ordering.Infrastructure", "Services\Ordering\Ordering.Infrastructure\Ordering.Infrastructure.csproj", "{4C97067D-3204-4E4A-A5D1-AA3E753CA244}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "BuildingBlocks", "BuildingBlocks", "{1407F601-2D2A-4C90-BCFF-DB9B7FFB4038}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventBus.Messages", "BuildingBlocks\EventBus.Messages\EventBus.Messages.csproj", "{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -73,6 +77,10 @@ Global
 		{4C97067D-3204-4E4A-A5D1-AA3E753CA244}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4C97067D-3204-4E4A-A5D1-AA3E753CA244}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4C97067D-3204-4E4A-A5D1-AA3E753CA244}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -90,6 +98,7 @@ Global
 		{5E294DE0-A796-4D78-B906-909ACAC66C60} = {6E557FF5-4B3B-4264-BAE7-E3ACB3EBF3DF}
 		{02ACEF6A-E7B7-43D9-A73A-E798D1063497} = {6E557FF5-4B3B-4264-BAE7-E3ACB3EBF3DF}
 		{4C97067D-3204-4E4A-A5D1-AA3E753CA244} = {6E557FF5-4B3B-4264-BAE7-E3ACB3EBF3DF}
+		{FC4DE31A-DFAF-4E50-A097-C52C921A1DFB} = {1407F601-2D2A-4C90-BCFF-DB9B7FFB4038}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {ED77E2EE-B4BF-4EFA-8A0E-29A50F15C90D}
