@@ -36,14 +36,15 @@ namespace Basket.API
             });
 
             services.AddScoped<IBasketRepository, BasketRepository>();
+            services.AddAutoMapper(typeof(Startup));
 
-            //GRPC configuration
+            //GRPC configuration                Basket API -> Discount API
             services.AddGrpcClient<DiscountProtoService.DiscountProtoServiceClient>
                 (x=>x.Address=new Uri(Configuration["GrpcSettings:DiscountUrl"]));
 
             services.AddScoped<DiscountGrpcService>();
 
-            //Rabbit MQ message bus connection Basket API -> Order API
+            //Rabbit MQ message bus connection  Basket API -> Order API
             services.AddMassTransit(config =>           
             {
                 config.UsingRabbitMq((ctx, cfg) =>

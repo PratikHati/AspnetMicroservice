@@ -1,6 +1,9 @@
-﻿using Basket.API.Entites;
+﻿using AutoMapper;
+using Basket.API.Entites;
 using Basket.API.GrpcServices;
 using Basket.API.Repository;
+using EventBus.Messages.Events;
+using MassTransit;
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
@@ -16,11 +19,15 @@ namespace Basket.API.Controllers
     {
         private readonly IBasketRepository _ibr;
         private readonly DiscountGrpcService _dgs;
+        private readonly IMapper _imap;
+        private readonly IPublishEndpoint _ipubmass;
 
-        public BasketController(IBasketRepository ibr, DiscountGrpcService dgs)
+        public BasketController(IBasketRepository ibr, DiscountGrpcService dgs, IMapper imap, IPublishEndpoint ipubmass)
         {
-            _ibr = ibr ?? throw new ArgumentException(nameof(ibr));
-            _dgs = dgs ?? throw new ArgumentException(nameof(dgs));
+            _ibr = ibr;
+            _dgs = dgs;
+            _imap = imap;
+            _ipubmass = ipubmass;
         }
 
         [HttpGet("{username}", Name = "GetBasket")]
@@ -57,6 +64,36 @@ namespace Basket.API.Controllers
         {
             await _ibr.DaleteBasket(username);
             return Ok();
+        }
+
+        [HttpPost]
+        [Route("[action]")]
+        [ProducesResponseType(typeof(void), (int)HttpStatusCode.Accepted)]
+        [ProducesResponseType(typeof(void), (int)HttpStatusCode.BadRequest)]
+
+        public async Task<IActionResult> Checkout([FromBody] BasketCheckout basketCheckout)
+        {
+            //get basket from redis
+            var basket = await _ibr.GetBasket(basketCheckout.UserName);
+
+            if(basket == null)
+            {
+                return BadRequest();
+            }
+
+            //create basketcheckout event using mapper
+            var eventMesage = _imap.Map<BasketCheckoutEvent>(basketCheckout);
+
+            //Update price
+            eventMesage.TotalPrice = basket.TotalPrice; //Not needed as auto mapper 
+
+            //send/publish to rabit mq
+            await _ipubmass.Publish(eventMesage);
+
+            //remove basket from redis
+            await _ibr.DaleteBasket(basketCheckout.UserName);
+
+            return Accepted();
         }
     }
 }
