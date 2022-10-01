@@ -1,3 +1,5 @@
+using EventBus.Messages.Common;
+using MassTransit;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
@@ -6,6 +8,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.OpenApi.Models;
+using Ordering.API.EventBusConsumer;
 using Ordering.Application;
 using Ordering.Infrastructure;
 using System;
@@ -30,6 +33,26 @@ namespace Ordering.API
             services.AddApplicationServices();                  //from Ordering.Application
             services.AddInfrastructureService(Configuration);   //from Ordering.Infrastructure
 
+            services.AddAutoMapper(typeof(Startup));
+            services.AddScoped<BasketCheckoutConsumer>();
+            //Rabbit MQ message bus connection  Basket API(publisher) -> Order API(subscriber)
+            services.AddMassTransit(config =>
+            {
+                config.AddConsumer<BasketCheckoutConsumer>();       //create a consumer     
+
+                config.UsingRabbitMq((ctx, cfg) =>
+                {
+                    cfg.Host(Configuration["EventBusSettings:Host"]);    //create an host to connect
+                        
+                    cfg.ReceiveEndpoint(EventBusConstants.BasketCheckoutQueue, c =>
+                    {
+                        c.ConfigureConsumer<BasketCheckoutConsumer>(ctx);
+                    });          //only at consumer
+                });
+            });
+
+            //services.AddMassTransitHostedService();       //depriciated
+
             services.AddControllers();
             services.AddSwaggerGen(c =>
             {
@@ -48,6 +71,7 @@ namespace Ordering.API
             }
 
             app.UseRouting();
+
 
             app.UseAuthorization();
 
