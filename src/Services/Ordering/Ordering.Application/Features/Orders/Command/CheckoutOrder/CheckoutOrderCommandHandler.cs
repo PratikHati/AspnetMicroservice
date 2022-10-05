@@ -32,7 +32,7 @@ namespace Ordering.Application.Features.Orders.Command.CheckoutOrder
         {
             var orderObj = _mapper.Map<Domain.Entities.Order>(request);
 
-            var orderFromRepo = await _ior.AddAsync(orderObj);
+            var orderFromRepo = await _ior.AddAsync(orderObj);      //EF addAsync
 
             _logger.LogInformation($"Order added successfully for {orderFromRepo.Id}");
 

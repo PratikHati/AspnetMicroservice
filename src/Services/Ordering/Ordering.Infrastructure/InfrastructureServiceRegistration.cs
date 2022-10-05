@@ -19,7 +19,7 @@ namespace Ordering.Infrastructure
     {
         public static IServiceCollection AddInfrastructureService(this IServiceCollection services, IConfiguration config)
         {
-            //inject all extensionmethods/middleware in here for Ordering.Application
+            //inject all extensionmethods/middleware in here for Ordering.Infrastructure
 
             services.AddDbContext<OrderContext>(x=>x.UseSqlServer(config.GetConnectionString("OrderingConnectionString")));
 

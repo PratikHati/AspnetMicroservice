@@ -33,8 +33,9 @@ namespace Ordering.API
             services.AddApplicationServices();                  //from Ordering.Application
             services.AddInfrastructureService(Configuration);   //from Ordering.Infrastructure
 
-            services.AddAutoMapper(typeof(Startup));
-            services.AddScoped<BasketCheckoutConsumer>();
+          
+
+    
             //Rabbit MQ message bus connection  Basket API(publisher) -> Order API(subscriber)
             services.AddMassTransit(config =>
             {
@@ -47,11 +48,16 @@ namespace Ordering.API
                     cfg.ReceiveEndpoint(EventBusConstants.BasketCheckoutQueue, c =>
                     {
                         c.ConfigureConsumer<BasketCheckoutConsumer>(ctx);
-                    });          //only at consumer
+                    });                                                 //only at consumer
                 });
             });
 
             //services.AddMassTransitHostedService();       //depriciated
+
+            services.AddAutoMapper(typeof(Startup));
+
+            services.AddScoped<BasketCheckoutConsumer>();
+
 
             services.AddControllers();
             services.AddSwaggerGen(c =>

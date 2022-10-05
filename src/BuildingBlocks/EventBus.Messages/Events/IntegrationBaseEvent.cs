@@ -7,7 +7,7 @@ namespace EventBus.Messages.Events
     {
         public IntegrationBaseEvent()
         {
-            Id = Guid.NewGuid();
+            Id = Guid.NewGuid();        //unique Id
             CreationDate = DateTime.UtcNow;
         }
 

@@ -17,7 +17,7 @@ namespace Ordering.API
     {
         public static void Main(string[] args)
         {
-            CreateHostBuilder(args)
+                CreateHostBuilder(args)
                 .Build()
                 .MigrateDatabase<OrderContext>((context, services) =>
                 {
