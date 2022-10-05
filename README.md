@@ -49,6 +49,15 @@ MicroServices -->
     
     
     
+    
+For messaging I used - 
+
+    rabbit MQ, Masstransit
+    
+For email trigger I used  - 
+    
+    SENDGRID by Twillio
+    
  
 To Run -
     
